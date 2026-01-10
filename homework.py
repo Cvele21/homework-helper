@@ -115,7 +115,8 @@ if st.session_state.worksheet_context:
             if st.session_state.messages and st.session_state.messages[-1]["content"] == st.session_state.last_audio_response:
                 audio_resp = client.audio.speech.create(model="tts-1", voice="nova", input=st.session_state.last_audio_response)
                 st.audio(audio_resp.content, format="audio/mp3", autoplay=True)
-                # Clear it so it doesn't replay on next interaction unless new
-                del st.session_state.last_audio_response
         except Exception as e:
              st.error(f"Error generating speech: {e}")
+        finally:
+            # Clear it so it doesn't replay on next interaction or retry on failure
+            del st.session_state.last_audio_response
