@@ -61,9 +61,9 @@ if uploaded_file and st.session_state.worksheet_context == "":
                 ]
             )
             st.session_state.worksheet_context = response.choices[0].message.content
+            st.success("Okay, put the phone down and talk!")
         except Exception as e:
             st.error(f"Error analyzing image: {e}")
-    st.success("Okay, put the phone down and talk!")
 
 # Display chat history
 for message in st.session_state.messages:
